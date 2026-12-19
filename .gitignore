@@ -177,3 +177,6 @@
 
 # Original full-size images (not used by the site)
 originais/
+
+# Local Netlify folder
+.netlify
