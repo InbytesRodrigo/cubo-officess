@@ -68,6 +68,7 @@ export default async function handler(req) {
     const baseHeaders = {
       "content-type": contentType,
       "cache-control": IMMUTABLE,
+      "netlify-cdn-cache-control": "no-store",
       etag,
       "accept-ranges": "bytes",
       "x-content-type-options": "nosniff",
@@ -78,7 +79,7 @@ export default async function handler(req) {
     if (req.headers.get("if-none-match") === etag) {
       return new Response(null, {
         status: 304,
-        headers: { etag, "cache-control": IMMUTABLE },
+        headers: { etag, "cache-control": IMMUTABLE, "netlify-cdn-cache-control": "no-store" },
       });
     }
 
