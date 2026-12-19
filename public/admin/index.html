@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel do site — Cubo Oficess</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script src="/admin/admin.js" defer></script>
+</head>
+<body>
+  <main class="login" id="loginView" hidden>
+    <form class="login-card" id="loginForm" novalidate>
+      <span class="admin-logo">CUBO<span>OFICESS</span></span>
+      <h1>Painel do site</h1>
+      <p>Entre para trocar fotos, subir o vídeo e configurar o rastreamento.</p>
+      <label>
+        Senha
+        <input type="password" id="loginPassword" name="password" required autocomplete="current-password">
+      </label>
+      <button class="abtn abtn-primary" type="submit" id="loginSubmit">Entrar</button>
+      <p class="form-msg" id="loginMsg" role="alert" hidden></p>
+    </form>
+  </main>
+
+  <div id="appView" hidden>
+    <header class="topbar">
+      <a class="admin-logo" href="/" target="_blank" rel="noopener">CUBO<span>OFICESS</span></a>
+      <div class="topbar-actions">
+        <a class="abtn abtn-ghost" href="/" target="_blank" rel="noopener">Ver site</a>
+        <button class="abtn abtn-ghost" type="button" id="logoutBtn">Sair</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Seções do painel">
+      <button type="button" class="tab is-active" data-tab="photos" role="tab" aria-selected="true">Fotos</button>
+      <button type="button" class="tab" data-tab="video" role="tab" aria-selected="false">Vídeo Conheça-nos</button>
+      <button type="button" class="tab" data-tab="tracking" role="tab" aria-selected="false">SEO e rastreamento</button>
+      <button type="button" class="tab" data-tab="access" role="tab" aria-selected="false">Acesso</button>
+    </nav>
+
+    <main class="panel">
+      <section class="panel-section" data-panel="photos">
+        <div class="panel-head">
+          <h2>Fotos do site</h2>
+          <p>Envie PNG, JPG, WebP, AVIF ou GIF para substituir qualquer foto. O arquivo é enviado em partes, então o tamanho não é um problema.</p>
+        </div>
+        <div class="media-grid" id="photoGrid"></div>
+      </section>
+
+      <section class="panel-section" data-panel="video" hidden>
+        <div class="panel-head">
+          <h2>Vídeo Conheça-nos</h2>
+          <p>Envie um vídeo MP4 ou WebM. Ele aparece na seção “Conheça-nos” com player próprio. Tamanho máximo: 500 MB.</p>
+        </div>
+        <div class="video-panel" id="videoPanel"></div>
+      </section>
+
+      <section class="panel-section" data-panel="tracking" hidden>
+        <div class="panel-head">
+          <h2>SEO e rastreamento</h2>
+          <p>Cole os IDs abaixo. As tags carregam no site com Consent Mode e só medem depois que o visitante aceita os cookies.</p>
+        </div>
+        <form class="form-card" id="trackingForm" novalidate>
+          <label>
+            Google Analytics 4
+            <input type="text" name="ga4" placeholder="G-XXXXXXXXXX" autocomplete="off" spellcheck="false">
+          </label>
+          <label>
+            Google Tag Manager
+            <input type="text" name="gtm" placeholder="GTM-XXXXXXX" autocomplete="off" spellcheck="false">
+          </label>
+          <label>
+            Meta Pixel
+            <input type="text" name="pixel" placeholder="123456789012345" inputmode="numeric" autocomplete="off" spellcheck="false">
+          </label>
+          <label>
+            Google Search Console
+            <input type="text" name="gsc" placeholder="Valor do content da meta tag de verificação" autocomplete="off" spellcheck="false">
+          </label>
+          <p class="hint">Se você usa o Tag Manager, cadastre a tag do GA4 dentro dele: com o GTM ativo, o site não carrega o gtag.js separado.</p>
+          <button class="abtn abtn-primary" type="submit" id="trackingSubmit">Salvar configurações</button>
+          <p class="form-msg" id="trackingMsg" role="status" hidden></p>
+        </form>
+      </section>
+
+      <section class="panel-section" data-panel="access" hidden>
+        <div class="panel-head">
+          <h2>Acesso ao painel</h2>
+          <p id="accessHint">Troque a senha inicial por uma senha só sua.</p>
+        </div>
+        <form class="form-card" id="passwordForm" novalidate>
+          <label>
+            Senha atual
+            <input type="password" name="current" required autocomplete="current-password">
+          </label>
+          <label>
+            Nova senha
+            <input type="password" name="next" required minlength="8" autocomplete="new-password">
+          </label>
+          <label>
+            Confirmar nova senha
+            <input type="password" name="confirm" required minlength="8" autocomplete="new-password">
+          </label>
+          <button class="abtn abtn-primary" type="submit" id="passwordSubmit">Alterar senha</button>
+          <p class="form-msg" id="passwordMsg" role="status" hidden></p>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <input type="file" id="filePicker" hidden>
+</body>
+</html>

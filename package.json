@@ -1,0 +1,10 @@
+{
+  "name": "cubo-officess",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Site institucional Cubo Oficess com painel de mídia e SEO.",
+  "dependencies": {
+    "@netlify/blobs": "^9.1.0"
+  }
+}

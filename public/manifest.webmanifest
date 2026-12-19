@@ -1,0 +1,15 @@
+{
+  "name": "Cubo Oficess",
+  "short_name": "Cubo Oficess",
+  "description": "Salas comerciais, coworking e ecommerce com acesso 24 horas em Canoas/RS.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f0d0b",
+  "theme_color": "#0f0d0b",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/favicon-32.png", "sizes": "32x32", "type": "image/png" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
